@@ -1,10 +1,63 @@
 #include<iostream>
 #include<Windows.h>
+#include<stdio.h>
+#include<list>
+
+using namespace std;
 
 int main() {
-	//SetConsoleOutputCP(65001);
-	char str[] = "ソ";
-	printf("%s", str);
-	return 0;
+
+	//1970年
+	list<const char*>eki_list{
+		"Tokyo", "Kanda", "Akihabara",
+		"Okachimachi", "Ueno", "Uguisudani",
+		"Nippori", "Tabata", "Komagome",
+		"Sugamo", "Otsuka", "Ikebukuro",
+		"Mejiro", "Takadanobaba", "Sin-Okubo",
+		"Shinjuku", "Yoyogi", "Harajuku",
+		"Shibuya", "Ebisu", "Meguro",
+		"Gotanda", "Osaki", "Sinagawa",
+		"Tamachi", "Hamamatsucho",
+		"Shimbashi", "Yurakucho"
+	};
+
+
+
+
+printf("1970年\n");
+for (list<const char*>::iterator it_f = eki_list.begin(); it_f != eki_list.end(); it_f++) {
+	std::cout << *it_f << endl;
+}
+
+printf("2019年\n");
+list<const char*>::iterator it_f;
+for (list<const char*>::iterator it_f = eki_list.begin(); it_f != eki_list.end(); it_f++) {
+	
+	if (string(*it_f) == "Tabata") {
+		it_f = eki_list.insert(it_f, "Nishi-Nippori");
+		std::cout << *it_f << endl;
+		++it_f;
+	}
+	std::cout << *it_f << endl;
+}
+
+
+printf("\n2022年\n");
+for (list<const char*>::iterator it_f = eki_list.begin(); it_f != eki_list.end(); it_f++) {
+	
+
+	if (string(*it_f) == "Tamachi") {
+		it_f = eki_list.insert(it_f, "Takanawa Gateway");
+		std::cout << *it_f << endl;
+		++it_f;
+	}
+	std::cout << *it_f << endl;
+}
+
+
+
+
+
+return 0;
 
 }
