@@ -6,30 +6,24 @@
 
 
 
-using namespace std;
-
-template <typename Type>
-
-Type Min(int a, int b) {
-
-	///関数テンプレート
-	if (a > b) {
-		return static_cast<Type>(b);
-	} else {
-		return static_cast<Type> (a);
+int Recursive(int kyuuryou , int zikan , int kotei) {
+	if (kyuuryou >= kotei) {
+		printf("%d時間後に超える", zikan);
+		return zikan;
 	}
-}
+	printf("%d　%d\n", kyuuryou, kotei);
+	kyuuryou = kyuuryou *2 - 50;
 
+	return (Recursive(kyuuryou, ++zikan, kotei +=1226));
+}
 
 int main() {
 
-	//計算と結果出力
-	printf("%d\n", Min<int>(128, 256));
-	printf("%f\n", Min<float>(52.5f, 55.0f));
-	printf("%lf\n", Min<double>(3.14159265, 2.7182818281));
+	int saiki = 100;
+	int ippan = 1226;
+	int zikan = 0;
+	int resullt1 = Recursive(saiki, zikan, ippan);
 
 	return 0;
 }
-
-
 
