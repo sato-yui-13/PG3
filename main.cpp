@@ -1,45 +1,59 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#include <windows.h>
+#include <iostream>
+using namespace std;
 
-// コールバック関数のプロトタイプ宣言
-typedef void (*Callback)(int result);
+class Enemy {
+public:
+    void Update();   // 状態の更新
 
-// サイコロの出目を決定する関数
-int roll_dice() {
-    return rand() % 6 + 1; // 1～6のランダムな数を返す
+    void Approach(); // 接近
+    void Attack();   // 攻撃
+    void Retreat();  // 離脱
+
+    // 関数ポインタテーブル
+    static void (Enemy::* table[])();
+
+private:
+    int index = 0; // 関数テーブルのインデックス
+};
+
+void Enemy::Approach() {
+    cout << "敵が接近！" << endl;
 }
 
-// 判定を行うコールバック関数
-void judge_result(int result) {
+void Enemy::Attack() {
+    cout << "敵が攻撃！" << endl;
+}
+
+void Enemy::Retreat() {
+    cout << "敵が離脱！" << endl;
+}
+
+void Enemy::Update() {
+    // 関数テーブルから関数を実行
+    (this->*table[index])();  // 関数ポインタを使って関数を呼び出す
+
+    cout << "次の状態に移行 (0: はい、 他: いいえ): ";
     int input;
+    cin >> input;
 
-    printf("サイコロの出目が奇数(1)か偶数(2)か入力: ");
-    scanf_s("%d", &input);
-
-    printf("判定中...\n");
-
-    Sleep(3000); // 3秒待機
-
-    if ((result % 2 == 1 && input == 1) || (result % 2 == 0 && input == 2)) {
-        printf("正解\n");
-    } else {
-        printf("不正解\n");
+    if (input == 0) {
+        index = (index + 1) % 3; // 次の状態に遷移
     }
-
-    printf("サイコロの目は%d\n", result);
 }
 
-// メイン関数
+// メンバ関数ポインタテーブル
+void (Enemy::* Enemy::table[])() = {
+    &Enemy::Approach, // インデックス0
+    &Enemy::Attack,   // インデックス1
+    &Enemy::Retreat   // インデックス2
+};
+
 int main() {
-    srand((unsigned int)time(NULL)); // 乱数のシードを初期化
+    Enemy enemy;
 
-    int dice_result = roll_dice(); // サイコロを振る
-
-    Callback callback = judge_result; // judge_result関数のアドレスをコールバックに格納
-
-    callback(dice_result); // コールバックを実行
+    while (1) {
+        enemy.Update();  // 敵クラス実体enemyを更新
+    }
 
     return 0;
 }
