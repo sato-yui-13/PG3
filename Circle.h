@@ -9,7 +9,7 @@
         void Draw()override;
     private:
 
-        float radius=4;  // 半径
+        float radius;  // 半径
         float answer;  // 面積
 };
 

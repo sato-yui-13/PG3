@@ -1,7 +1,7 @@
 #include "Rectangle.h"
 
 void Rectangle::Size() {
-    answer = width * height;  // 横幅と縦幅を掛け合わせて面積を計算
+    answer = wide * height;  // 横幅と縦幅を掛け合わせて面積を計算
 }
 
 void Rectangle::Draw() {
